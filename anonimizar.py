@@ -60,6 +60,7 @@ repl = [
     ("Mayka", "Macedo"),
     ("FRANCINETE PALHETA LEÃO DE SALES", "Will"),
     ("Francinete Palheta Leão de Sales", "Will"),
+    ("Francinete P. Leão de Sales", "Will"),
     ("Francinete", "Will"),
     # TERCEIROS pessoa fisica -> papel
     ("Cristiane Freitas Nicolau", "Locador"),
@@ -98,7 +99,8 @@ with io.open(path, "w", encoding="utf-8") as fh:
 restos = ["Vinicius","Vinícius","Stephanie","Antonio","Marllington","Julyanne",
           "Lilian","Lillian","Marco Apol","Roberto","Mayka","Cristiane","Bruno",
           "Marina","Fábio","Cleidy","Cleide","Ronaldo","Maire","Alessandra",
-          "ANAKELLI","Francinete","Ana Teresa"]
+          "ANAKELLI","Francinete","Ana Teresa","Leão de Sales","Palheta",
+          "Nicolau","Vilhena","Maues","Pires De Souza"]
 achou = [(k, t.count(k)) for k in restos if t.count(k)]
 if achou:
     print("ATENCAO - nomes pessoais residuais:", achou)
