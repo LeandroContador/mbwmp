@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard da Operação 2026 - Machado, Brito, Will, Macedo & Pimentel</title>
+<meta name="description" content="Painel de KPIs e indicadores financeiros da operação do escritorio em 2026. Elaborado por LFC Contabilidade.">
+<style>
+:root{
+ --verde:#14532d; --verde2:#1b7a4b; --verde-cl:#e7f3ec; --ouro:#b08a2e; --ouro-cl:#f6edd6;
+ --bg:#f4f6f5; --card:#ffffff; --ink:#15211b; --mut:#5d6b64; --mut2:#8a948e;
+ --bd:#e2e8e4; --bd2:#cfd9d3; --pos:#1b7a4b; --neg:#b3261e; --neg-cl:#fbe9e7;
+ --shadow:0 1px 2px rgba(20,40,30,.05); --r:14px;
+}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --verde:#8fd4a8; --verde2:#5bbf85; --verde-cl:#17271d; --ouro:#e2c266; --ouro-cl:#2a2412;
+  --bg:#0e1512; --card:#15201a; --ink:#e8efea; --mut:#a3b0a8; --mut2:#7e8d84;
+  --bd:#233029; --bd2:#2e3d34; --pos:#5bbf85; --neg:#f09389; --neg-cl:#2a1613;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+ }
+}
+:root[data-theme="dark"]{
+ --verde:#8fd4a8; --verde2:#5bbf85; --verde-cl:#17271d; --ouro:#e2c266; --ouro-cl:#2a2412;
+ --bg:#0e1512; --card:#15201a; --ink:#e8efea; --mut:#a3b0a8; --mut2:#7e8d84;
+ --bd:#233029; --bd2:#2e3d34; --pos:#5bbf85; --neg:#f09389; --neg-cl:#2a1613;
+ --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+header.top{background:var(--verde);color:#fff;margin-bottom:22px}
+:root[data-theme="dark"] header.top,
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.top{color:#0e1512}}
+header.top .inner{max-width:1180px;margin:0 auto;padding:22px 16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.brand h1{font-size:20px;font-weight:600;margin:0 0 3px;letter-spacing:.2px}
+.brand .sub{font-size:13px;opacity:.9;font-weight:400}
+.brand .period{display:inline-block;margin-top:9px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:3px 11px;border-radius:40px;font-size:12.5px;font-weight:500}
+header.top.dark-ink .brand .period{background:rgba(0,0,0,.12);border-color:rgba(0,0,0,.18)}
+.hbtns{display:flex;gap:8px}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:inherit;border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer;font-weight:500}
+.hbtn:hover{background:rgba(255,255,255,.24)}
+.section-t{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mut);font-weight:600;margin:26px 2px 11px}
+.hint{font-size:12.5px;color:var(--mut2);font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:15px 16px;cursor:pointer;transition:border-color .15s,transform .08s;box-shadow:var(--shadow);position:relative}
+.kpi:hover{border-color:var(--verde2);transform:translateY(-1px)}
+.kpi:focus-visible{outline:2px solid var(--verde2);outline-offset:2px}
+.kpi .lab{font-size:12.5px;color:var(--mut);font-weight:500;display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:26px;font-weight:700;margin-top:7px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi .foot{font-size:12px;color:var(--mut2);margin-top:3px}
+.kpi .exp{position:absolute;top:13px;right:13px;color:var(--bd2);font-size:14px}
+.kpi:hover .exp{color:var(--verde2)}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 2px;font-size:15.5px;font-weight:600}
+.panel .psub{font-size:12.5px;color:var(--mut2);margin-bottom:12px}
+.chartbox{position:relative;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px;font-size:12px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.barlist{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.brow{cursor:pointer}
+.brow:hover .bname{color:var(--verde2)}
+.bmeta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.bname{font-weight:500} .bval{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:500}
+.btrack{height:9px;background:var(--verde-cl);border-radius:6px;overflow:hidden}
+.bfill{height:100%;background:var(--verde2);border-radius:6px}
+.bsoc{font-size:11.5px;color:var(--mut2)}
+.note{font-size:12.5px;color:var(--mut);background:var(--ouro-cl);border:1px solid var(--bd);border-left:3px solid var(--ouro);border-radius:0 9px 9px 0;padding:9px 13px;margin-top:14px}
+footer{margin-top:30px;color:var(--mut2);font-size:12px;text-align:center;border-top:1px solid var(--bd);padding-top:16px}
+.prelim{display:inline-block;background:var(--ouro-cl);color:var(--ouro);border:1px solid var(--ouro);font-size:10px;padding:1px 6px;border-radius:30px;font-weight:600;vertical-align:middle}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,20,15,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,94vw);background:var(--bg);border-left:1px solid var(--bd);transform:translateX(100%);transition:transform .24s cubic-bezier(.3,.8,.3,1);z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:translateX(0)}
+.dhead{background:var(--verde);color:#fff;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+header.dark-ink .dhead,.dhead.dark-ink{color:#0e1512}
+.dhead h2{margin:0;font-size:17px;font-weight:600}
+.dhead .ds{font-size:12.5px;opacity:.92;margin-top:2px}
+.dclose{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:inherit;width:30px;height:30px;border-radius:8px;font-size:17px;cursor:pointer;flex:none;line-height:1}
+.dbody{padding:16px 18px;overflow-y:auto;flex:1}
+.statline{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:11px 12px}
+.stat .l{font-size:11.5px;color:var(--mut);font-weight:500}
+.stat .v{font-size:18px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.casc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px 15px;margin-bottom:14px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13.5px}
+.crow:last-child{border-bottom:none}
+.crow .cl{color:var(--mut)}
+.crow .cv{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.crow.tot{font-weight:700} .crow.tot .cl{color:var(--ink);font-weight:700} .crow.tot .cv{font-size:16px}
+.howto{font-size:12.8px;color:var(--mut);background:var(--verde-cl);border:1px solid var(--bd);border-radius:11px;padding:10px 13px;margin-bottom:14px;line-height:1.5}
+.howto b{color:var(--ink)}
+.saldoline{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:11px 14px;margin-bottom:14px;font-size:14px}
+.saldoline i{font-style:normal;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.saldoline b{font-weight:700;font-variant-numeric:tabular-nums}
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.dtable th{text-align:left;color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:1px solid var(--bd2)}
+.dtable td{padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.dtable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtable tr:last-child td{border-bottom:none}
+.pill{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:30px;white-space:nowrap}
+.pill.e{background:var(--verde-cl);color:var(--verde2)} .pill.s{background:var(--neg-cl);color:var(--neg)}
+.dsection-t{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:700;margin:18px 2px 8px}
+.minibars{display:flex;flex-direction:column;gap:7px}
+.mono{font-variant-numeric:tabular-nums}
+.grp{margin-bottom:9px;border:1px solid var(--bd);border-radius:11px;padding:10px 12px;background:var(--card)}
+.grp .gtog{cursor:pointer}
+.grp .gtog:hover .bname{color:var(--verde2)}
+.gcar{display:inline-block;transition:transform .15s;color:var(--mut2);font-size:11px;margin-right:6px}
+.grp.open .gcar{transform:rotate(90deg)}
+.grp .glines{display:none;margin-top:8px;border-top:1px dashed var(--bd);padding-top:4px}
+.grp.open .glines{display:block}
+.grp .btrack{margin-top:4px}
+</style>
+</head>
+<body>
+<header class="top" id="topbar">
+ <div class="inner">
+  <div class="brand">
+   <h1>Machado, Brito, Will, Macedo &amp; Pimentel</h1>
+   <div class="sub">Sociedade de Advogados &middot; Painel da operação financeira</div>
+   <span class="period" id="periodo">Exercício 2026 &middot; jan a out (fechado) + prévia de nov</span>
+  </div>
+  <div class="hbtns">
+   <button class="hbtn" id="themebtn" title="Alternar tema">Tema</button>
+  </div>
+ </div>
+</header>
+
+<div class="wrap">
+ <div class="section-t">Indicadores do exercício <span class="hint">clique em qualquer cartão para ver o analítico</span></div>
+ <div class="kpis" id="kpis"></div>
+
+ <div class="section-t">Evolução mensal <span class="hint">clique em um mês para abrir os lançamentos</span></div>
+ <div class="panel">
+  <h3>Honorários, repasses e resultado por mês</h3>
+  <div class="psub">Valores dos lançamentos reais &middot; saldos conferidos com o extrato bancário Inter</div>
+  <div class="legend" id="leg-mensal"></div>
+  <div class="chartbox" style="height:330px"><canvas id="cMensal" role="img" aria-label="Gráfico de barras de honorários e repasses por mês, com linha de resultado"></canvas></div>
+ </div>
+
+ <div class="section-t">Saldo em conta <span class="hint">conta Inter &middot; clique num ponto para abrir o mês</span></div>
+ <div class="panel">
+  <h3>Evolução do saldo bancário</h3>
+  <div class="psub">Saldo no fim de cada mês &middot; valores reais conferidos no extrato Inter</div>
+  <div class="chartbox" style="height:230px"><canvas id="cSaldo" role="img" aria-label="Gráfico de linha do saldo bancário no fim de cada mês"></canvas></div>
+ </div>
+
+ <div class="section-t">Carteira e destino dos recursos</div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Ranking de clientes <span class="prelim" style="background:none;border:none;color:var(--mut2);font-weight:500">no ano</span></h3>
+   <div class="psub">Receita de honorários por cliente &middot; clique para ver o detalhe</div>
+   <div class="barlist" id="ranking"></div>
+  </div>
+  <div class="panel">
+   <h3>Para onde vai o caixa</h3>
+   <div class="psub">Saídas do ano por categoria &middot; clique numa fatia para ver as linhas</div>
+   <div class="legend" id="leg-desp"></div>
+   <div class="chartbox" style="height:250px"><canvas id="cDesp" role="img" aria-label="Gráfico de rosca das saídas por categoria"></canvas></div>
+  </div>
+ </div>
+
+ <div class="section-t">Sociedade</div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Geração de caixa por sócio</h3>
+   <div class="psub">jan a abr 2026 &middot; receita bruta menos repasse</div>
+   <div class="barlist" id="socios"></div>
+  </div>
+  <div class="panel">
+   <h3>Repasses por sócio</h3>
+   <div class="psub">jan a out 2026 &middot; honorários repassados</div>
+   <div class="barlist" id="repsoc"></div>
+  </div>
+ </div>
+
+ <div class="section-t">Mês em andamento</div>
+ <div class="panel" id="novcard" style="cursor:pointer" tabindex="0" role="button">
+  <span class="exp" style="position:absolute">&nbsp;</span>
+  <h3>Prévia de novembro / 2026 <span class="prelim">parcial</span></h3>
+  <div class="psub">Só os comprovantes recebidos até 12/11 &mdash; ainda só saídas. Clique para ver o detalhe.</div>
+  <div id="novmini"></div>
+ </div>
+
+ <div class="note" id="nota-prelim"></div>
+
+ <footer>
+  Elaborado por <strong>LFC Contabilidade</strong> &middot; Leandro de Freitas Couto &middot; prestador de serviços externo.<br>
+  Fonte: lançamentos reais do Astrea (jan&ndash;jun) e do extrato bancário Inter (jul&ndash;out); saldos conferidos com o extrato. Valores em reais (R$).
+ </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalhe">
+ <div class="dhead" id="dhead">
+  <div><h2 id="dtitle">Detalhe</h2><div class="ds" id="dsub"></div></div>
+  <button class="dclose" id="dclose" aria-label="Fechar">&times;</button>
+ </div>
+ <div class="dbody" id="dbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA = {"serie": [{"hon": 9255.4, "rep": 6478.78, "desp": 9198.32, "outras": 296.96, "res": -6124.74, "mes": "Jan", "margem": 2776.62, "margempct": 30.0, "sini": 16250.9, "sfim": 10126.16, "estimado": false}, {"hon": 6686.3, "rep": 4690.41, "desp": 2178.96, "outras": 74.24, "res": -108.83, "mes": "Fev", "margem": 1995.89, "margempct": 29.9, "sini": 10126.16, "sfim": 10017.33, "estimado": false}, {"hon": 15703.6, "rep": 12742.52, "desp": 2067.8, "outras": 148.48, "res": 1041.76, "mes": "Mar", "margem": 2961.08, "margempct": 18.9, "sini": 10017.33, "sfim": 11059.09, "estimado": false}, {"hon": 23740.0, "rep": 14868.0, "desp": 2985.39, "outras": 74.24, "res": 6392.37, "mes": "Abr", "margem": 8872.0, "margempct": 37.4, "sini": 11059.09, "sfim": 17451.46, "estimado": false}, {"hon": 13004.73, "rep": 8998.3, "desp": 4191.8, "outras": 1074.24, "res": 1124.4, "mes": "Mai", "margem": 4006.43, "margempct": 30.8, "sini": 17451.46, "sfim": 18575.86, "estimado": false}, {"hon": 12836.3, "rep": 8540.0, "desp": 6220.16, "outras": 1545.33, "res": -41.77, "mes": "Jun", "margem": 4296.3, "margempct": 33.5, "sini": 18575.86, "sfim": 18534.09, "estimado": false}, {"hon": 15284.8, "rep": 10518.36, "desp": 5313.45, "outras": 1522.72, "res": 975.71, "mes": "Jul", "margem": 4766.44, "margempct": 31.2, "sini": 18534.09, "sfim": 19509.8, "estimado": false}, {"hon": 21026.8, "rep": 14038.36, "desp": 5138.92, "outras": 1300.0, "res": 3149.52, "mes": "Ago", "margem": 6988.44, "margempct": 33.2, "sini": 19509.8, "sfim": 22659.32, "estimado": false}, {"hon": 20443.6, "rep": 18576.61, "desp": 9700.69, "outras": 0, "res": -7833.7, "mes": "Set", "margem": 1866.99, "margempct": 9.1, "sini": 22659.32, "sfim": 14825.62, "estimado": false}, {"hon": 16030.0, "rep": 11342.57, "desp": 8436.24, "outras": 300.0, "res": -3448.81, "mes": "Out", "margem": 4687.43, "margempct": 29.2, "sini": 14825.62, "sfim": 11376.81, "estimado": false}], "detalhe": {"Jan": [{"data": "05/01", "desc": "Honorários/Recebimento de Cliente", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 455.4, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "06/01", "desc": "Contrato Bienal - out, nov e dez/2025", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 3600.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "07/01", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "09/01", "desc": "Honorários/Recebimento de Cliente", "cat": "Honorários", "contra": "MARCO APOLO SANTANA LEÃO", "cli": "MARCO APOLO SANTANA LEÃO", "val": 4000.0, "tipo": "Entrada", "grp": "Marco Apolo Santana Leão"}, {"data": "10/01", "desc": "Honorários ref. serviço prestado a Lillian Gomes", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 318.78, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "10/01", "desc": "Honorário de serviço - jan/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "10/01", "desc": "Honorários a serviço com sindicato", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 2800.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "12/01", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "14/01", "desc": "Mensalidade/Serviço (Ref. Janeiro/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "14/01", "desc": "Conta Claro (serviços de telecomunicações) 01/2026", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 129.19, "tipo": "Saida", "grp": "Internet"}, {"data": "14/01", "desc": "Aluguel (Referente a Jan/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "14/01", "desc": "Aluguel (Referente a Dez/2025)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "15/01", "desc": "Honorários/Pagamento Diverso", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 840.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "15/01", "desc": "Honorários Parawara ref. Santa Casa", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 2520.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "21/01", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 101.23, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "21/01", "desc": "Conta de Energia Elétrica (Referente a Jan/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 94.76, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "21/01", "desc": "Conta de Energia Elétrica (Referente a Dez/2025)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 261.07, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "29/01", "desc": "DAM - ISS/PJ-DA (Débitos 2024-2025)", "cat": "DAM Prefeitura Municipal de Belém", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 658.61, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAM - ISS/PJ-DA (Débitos 2024)", "cat": "DAM Prefeitura Municipal de Belém", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 94.18, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Parcela 17/19)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 379.82, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAM - ISS/PJ-DA (Débitos 2021-2023)", "cat": "DAM Prefeitura Municipal de Belém", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 1478.12, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Parcela 16/19)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 379.82, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Parcela 15/19)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 379.82, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Período 08/2024)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 308.2, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Parcela 18/19)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 379.82, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DAS - Simples Nacional (Parcela 19/19)", "cat": "Parcelamento Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 241.09, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/01", "desc": "DARF - Multas por atraso ECF/DCTFWEB/EFD-CONTRIB", "cat": "Multas Omissão/Atraso de Declarações", "contra": "Receita Federal", "cli": "Receita Federal", "val": 905.88, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "30/01", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "STEPHANIE MACHADO VIEIRA BRITO", "cli": "STEPHANIE MACHADO VIEIRA BRITO", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "30/01", "desc": "DAM - Parcelamento TLPL/DA (Taxa de Licença - Parcela 01/10)", "cat": "Parcelamento TLPL", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 235.53, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "31/01", "desc": "Assessoria financeira - referente ao mês de janeiro 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}], "Fev": [{"data": "03/02", "desc": "PIX Marllington Klabin Will - 70% Honorários Cliente Cláudio Sales", "cat": "Honorários", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 700.0, "tipo": "Saida", "grp": "Marllington Will"}, {"data": "03/02", "desc": "Def. Execução - PIX Recebido Francinete Palheta Leão de Sales via Marllington Klabin Will", "cat": "Honorários", "contra": "FRANCINETE PALHETA LEÃO DE SALES", "cli": "FRANCINETE PALHETA LEÃO DE SALES", "val": 1000.0, "tipo": "Entrada", "grp": "Francinete P. Leão de Sales"}, {"data": "09/02", "desc": "Mensalidade/Serviço (Ref. fevereiro/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "09/02", "desc": "Honorários/Recebimento de Cliente", "cat": "Honorários", "contra": "MARCO APOLO SANTANA LEÃO", "cli": "MARCO APOLO SANTANA LEÃO", "val": 2000.0, "tipo": "Entrada", "grp": "Marco Apolo Santana Leão"}, {"data": "10/02", "desc": "Honorário de serviço - fev/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "12/02", "desc": "Honorários/Recebimento de Cliente", "cat": "Honorários", "contra": "MARCO APOLO SANTANA LEÃO", "cli": "MARCO APOLO SANTANA LEÃO", "val": 2000.0, "tipo": "Entrada", "grp": "Marco Apolo Santana Leão"}, {"data": "13/02", "desc": "PIX Antonio Alberto da Costa Pimentel - Honorários Parceria Dr. Marco Apollo 70%", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 2800.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "18/02", "desc": "Conta de Energia Elétrica (Referente a Fev/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 118.59, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "18/02", "desc": "PIX Vinicius Brito da Silva Machado - Honorários Parawara Janeiro 70%", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 850.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "18/02", "desc": "Aluguel (Referente a Fev/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "19/02", "desc": "Compra de água para o escritório", "cat": "Material de expediente e limpeza", "contra": "Marcos Venicius Pires De Souza", "cli": "Marcos Venicius Pires De Souza", "val": 10.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "20/02", "desc": "Conta Claro (serviços de telecomunicações) 02/2026", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 129.19, "tipo": "Saida", "grp": "Internet"}, {"data": "23/02", "desc": "Pagamento de honorários ao escritório", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 486.3, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "25/02", "desc": "Honorários referente a cliente Lilian Santos (70% do valor)", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 340.41, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "27/02", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "28/02", "desc": "Assessoria financeira - referente ao mês de fevereiro 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}], "Mar": [{"data": "02/03", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "03/03", "desc": "Mensalidade/Serviço (Ref. março/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "10/03", "desc": "Honorário de serviço - mar/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 8250.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "11/03", "desc": "Honorários referente a empresa Parawara - 70% dos honorários recebidos", "cat": "Honorários", "contra": "STEPHANIE MACHADO VIEIRA BRITO", "cli": "STEPHANIE MACHADO VIEIRA BRITO", "val": 5775.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "12/03", "desc": "Aluguel (Referente a mar/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "12/03", "desc": "Conta de Energia Elétrica (Referente a mar/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 146.62, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "17/03", "desc": "Porcentagem do Contrato MSJM", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 7000.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "18/03", "desc": "Adiantamento referente ao cliente SDDH", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 1000.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "20/03", "desc": "Honorários Parawara ref. Porcentagem do Contrato MSJM", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 4900.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "25/03", "desc": "Honorários Lilian Gomes Santos", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 453.6, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "26/03", "desc": "Honorários referente a cliente Lilian Santos 70% do valor recebido", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 317.52, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "28/03", "desc": "Adiantamento para o sócio referente ao serviço com a SDDH", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 750.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "30/03", "desc": "Recebimento diverso", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "31/03", "desc": "Assessoria financeira - referente ao mês de março de 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}], "Abr": [{"data": "02/04", "desc": "Mensalidade/Serviço (Ref. Abril/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "10/04", "desc": "Honorário de serviço - abr/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "12/04", "desc": "Honorários Parawara - % Laudos Trabalhadores", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 630.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "14/04", "desc": "Honorários ROBERTO NAZARENO ALBUQUERQUE DA SILVA", "cat": "Honorários", "contra": "Roberto Nazareno Abuquerque da Silva", "cli": "Roberto Nazareno Abuquerque da Silva", "val": 4500.0, "tipo": "Entrada", "grp": "Roberto Nazareno"}, {"data": "16/04", "desc": "Honorários referente ao cliente Roberto - 70% do valor recebido", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 3150.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "17/04", "desc": "Honorários Parawara - % Contrato Santa Casa", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 8910.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "20/04", "desc": "Honorários referente a empresa Parawara - abr/2026", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 840.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "20/04", "desc": "Honorários referente a empresa Parawara - 70% do valor recebido - % Laudos Trabalhadores", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 441.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "20/04", "desc": "Honorários referente a empresa Parawara - 70% do valor recebido - Contrato Santa Casa", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 6237.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "21/04", "desc": "Conta de Energia Elétrica (Referente a Jan/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 94.76, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "21/04", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 101.23, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "22/04", "desc": "Conta Claro (serviços de telecomunicações) 03/2026", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 129.19, "tipo": "Saida", "grp": "Internet"}, {"data": "22/04", "desc": "Conta Claro (serviços de telecomunicações) 04/2026 - Multa/Juros 03/2026 $3,13", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 132.32, "tipo": "Saida", "grp": "Internet"}, {"data": "27/04", "desc": "Aluguel (Referente a Abr/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "27/04", "desc": "Recebimento NFSe 50 SOCIEDADE PARAENSE DE DEFESA DOS DIREITOS HUMANOS 2.500,00", "cat": "Honorários", "contra": "SOCIEDADE PARAENSE DE DEFESA DOS DIREITOS HUMANOS", "cli": "SOCIEDADE PARAENSE DE DEFESA DOS DIREITOS HUMANOS", "val": 2500.0, "tipo": "Entrada", "grp": "SDDH"}, {"data": "27/04", "desc": "Valor ref. Rateio Sistema ASTREA.", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "29/04", "desc": "Recebimento NFSe 51 INSTITUTO SOCIOAMBIENTAL 6.000,00", "cat": "Honorários", "contra": "AMATERRA SERVIÇOS SOCIOAMBIENTAIS LTDA.", "cli": "AMATERRA SERVIÇOS SOCIOAMBIENTAIS LTDA.", "val": 6000.0, "tipo": "Entrada", "grp": "Instituto Socioambiental"}, {"data": "30/04", "desc": "Assessoria financeira - referente ao mês de abril 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "30/04", "desc": "DAM - Parcelamento TLPL/DA (Taxa de Licença - Parcela 01/10)", "cat": "Parcelamento TLPL", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 235.53, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "30/04", "desc": "Honorários Vinicius Primeira Parcela Cliente ISA", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 4200.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "30/04", "desc": "Mensalidade/Serviço (Ref. Maio/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}], "Mai": [{"data": "04/05", "desc": "Reembolso compra de livro para premiação", "cat": "EMPRÉSTIMOS E REEMBOLSOS", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 109.12, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "05/05", "desc": "Honorários - Serviços July (Mayka Danielle)", "cat": "Honorários", "contra": "Mayka Danielle Brito Amaral", "cli": "Mayka Danielle Brito Amaral", "val": 700.0, "tipo": "Entrada", "grp": "Mayka Danielle B. Amaral"}, {"data": "05/05", "desc": "Honorários PARAWARA - Exposição Amostradas e Imunização de Acervo do Véio", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 680.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "06/05", "desc": "Honorários referente a empresa Parawara", "cat": "Honorários", "contra": "STEPHANIE MACHADO VIEIRA BRITO", "cli": "STEPHANIE MACHADO VIEIRA BRITO", "val": 476.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "08/05", "desc": "Honorários cliente Instituto Socioambiental (transferência recebida)", "cat": "Honorários", "contra": "INSTITUTO SOCIOAMBIENTAL", "cli": "INSTITUTO SOCIOAMBIENTAL", "val": 8000.0, "tipo": "Entrada", "grp": "Instituto Socioambiental"}, {"data": "11/05", "desc": "Honorário de serviço - mai/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "12/05", "desc": "Honorários - Lilian Gomes Santos", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 519.0, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "14/05", "desc": "Honorários referente a senhora Lilian Santos - 70% do valor recebido", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 363.3, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "15/05", "desc": "Bolo de celebração dos 5 anos do escritório", "cat": "Bolo de Aniversário", "contra": "ANAKELLI DO SOCORRO VILHENA ALVES", "cli": "ANAKELLI DO SOCORRO VILHENA ALVES", "val": 200.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "18/05", "desc": "DARF Numerado (tributo federal) - Multa de Declaração", "cat": "Multas Omissão/Atraso de Declarações", "contra": "Receita Federal", "cli": "Receita Federal", "val": 50.5, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "18/05", "desc": "Honorários referente ao ISA - 70% do valor recebido, segunda parcela", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 5600.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "18/05", "desc": "Honorários referente à assessoria jurídica para a empresa Parawara - 70% do valor recebido", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 840.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "20/05", "desc": "Aluguel (Referente a Mai/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "20/05", "desc": "Simples Nacional - DAS 04/2026", "cat": "Simples Nacional", "contra": "Receita Federal", "cli": "Receita Federal", "val": 742.5, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "20/05", "desc": "Conta Claro (serviços de telecomunicações) 05/2026", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 128.73, "tipo": "Saida", "grp": "Internet"}, {"data": "22/05", "desc": "Água 20 litros - consumo do escritório", "cat": "Gêneros Alimentícios", "contra": "Marcos Venicius Pires De Souza", "cli": "Marcos Venicius Pires De Souza", "val": 10.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "23/05", "desc": "Doação voluntária do sócio Antonio Alberto", "cat": "Doação", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 1000.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "26/05", "desc": "Reembolso materiais de limpeza para o escritório", "cat": "Material de expediente e limpeza", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 93.26, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "27/05", "desc": "Reembolso pagamento do serviço de limpeza", "cat": "Limpeza", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 125.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "27/05", "desc": "Reembolso materiais de limpeza para o escritório", "cat": "Material de expediente e limpeza", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 97.59, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "27/05", "desc": "Honorários - Lilian Gomes Santos", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 729.6, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "29/05", "desc": "Assessoria financeira - referente ao mês de maio 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "29/05", "desc": "Honorários referente a cliente Mayka - 70% do valor recebido", "cat": "Honorários", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 490.0, "tipo": "Saida", "grp": "Julyanne Macedo"}, {"data": "29/05", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 105.59, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/05", "desc": "Honorários referente a cliente Julyane - 35% do valor recebido", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 359.14, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "29/05", "desc": "Rateio Sistema Astrea - cota do sócio (Marllington Will)", "cat": "Sistema Astrea", "contra": "MARLLINGTON KLABIN WILL", "cli": "MARLLINGTON KLABIN WILL", "val": 74.24, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "29/05", "desc": "Honorários referente a cliente Julyane - 35% do valor recebido", "cat": "Honorários", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 359.14, "tipo": "Saida", "grp": "Julyanne Macedo"}, {"data": "29/05", "desc": "Honorários referente a cliente Lilian Gomes - 70% do valor recebido", "cat": "Honorários", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 510.72, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "29/05", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 105.59, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/05", "desc": "Conta de Energia Elétrica (Referente a Mai/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 244.12, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "29/05", "desc": "Conta de Energia Elétrica (Referente a Abr/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 183.09, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "29/05", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 105.59, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/05", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 105.59, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "29/05", "desc": "Ação adicional - Gratificação", "cat": "Honorários", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 1026.13, "tipo": "Entrada", "grp": "Gratificação / ação adicional"}, {"data": "29/05", "desc": "Honorários - Roberto Nazareno Albuquerque da Silva", "cat": "Honorários", "contra": "Roberto Nazareno Abuquerque da Silva", "cli": "Roberto Nazareno Abuquerque da Silva", "val": 150.0, "tipo": "Entrada", "grp": "Roberto Nazareno"}, {"data": "30/05", "desc": "DAM - Parcelamento TLPL/DA (Taxa de Licença - Parcela 01/10)", "cat": "Parcelamento TLPL", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 235.53, "tipo": "Saida", "grp": "Tributos e parcelamentos"}], "Jun": [{"data": "02/06", "desc": "Mensalidade/Serviço (Ref. Junho/2026)", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "Aurum Software", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "09/06", "desc": "Pix enviado Bruno Cesar Vilhena Teixeira", "cat": "Tecnologia da Informação T.I.", "contra": "Bruno Cesar Vilhena Teixeira", "cli": "Bruno Cesar Vilhena Teixeira", "val": 250.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "09/06", "desc": "Água (garrafão 20L) para consumo no escritório", "cat": "Água Mineral", "contra": "Marcos Venicius Pires De Souza", "cli": "Marcos Venicius Pires De Souza", "val": 10.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "10/06", "desc": "Honorário de serviço - jun/2026", "cat": "Honorários", "contra": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "cli": "PARAWARA CONSULTORIA MUSEOLOGIA E PATRIMONIAL LTDA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "15/06", "desc": "Doação voluntária da sócia Julyanne Macedo", "cat": "Doação", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 96.85, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "15/06", "desc": "Software/sistema online - Cálculo Jurídico", "cat": "Sistema Cálculo Jurídico", "contra": "Cálculo Jurídico Software LTDA", "cli": "Cálculo Jurídico Software LTDA", "val": 96.85, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "15/06", "desc": "Doação para construção da nova sede do CICLUJUR-PA", "cat": "Doação", "contra": "CENTRO DE ILUMINAÇÃO CRISTÃ LUZ UNIVERSAL DE JURAMIDÃ — PARÁ (CICLUJUR-PA)", "cli": "CENTRO DE ILUMINAÇÃO CRISTÃ LUZ UNIVERSAL DE JURAMIDÃ — PARÁ (CICLUJUR-PA)", "val": 1800.0, "tipo": "Saida", "grp": "Doacoes"}, {"data": "17/06", "desc": "Doação voluntária do sócio Antonio Alberto.", "cat": "Doação", "contra": "ANTONIO ALBERTO DA COSTA PIMENTEL", "cli": "ANTONIO ALBERTO DA COSTA PIMENTEL", "val": 1000.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "17/06", "desc": "Rateio Sistema Astrea - cota sócia Stephanie (maio + junho)", "cat": "Sistema Astrea", "contra": "STEPHANIE MACHADO VIEIRA BRITO", "cli": "STEPHANIE MACHADO VIEIRA BRITO", "val": 148.48, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "17/06", "desc": "Honorários cliente Instituto Socioambiental (projeto MATI-VGX)", "cat": "Honorários", "contra": "INSTITUTO SOCIOAMBIENTAL", "cli": "INSTITUTO SOCIOAMBIENTAL", "val": 6000.0, "tipo": "Entrada", "grp": "Instituto Socioambiental"}, {"data": "19/06", "desc": "Aluguel (Referente a Jun/2026)", "cat": "Aluguel", "contra": "Cristiane Freitas Nicolau", "cli": "Cristiane Freitas Nicolau", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "20/06", "desc": "Repasse honorários ISA - 3ª parcela (70%) - sócio Vinícius Machado", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 4200.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "21/06", "desc": "DARF - PGFN-SISPAR (IRPJ/CSLL/COFINS/FINSOCIAL)", "cat": "Parcelamento PGFN", "contra": "Receita Federal", "cli": "Receita Federal", "val": 101.23, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "22/06", "desc": "Conta Claro (serviços de telecomunicações) 06/2026", "cat": "Internet", "contra": "Claro", "cli": "Claro", "val": 129.19, "tipo": "Saida", "grp": "Internet"}, {"data": "26/06", "desc": "Honorários cliente Lilian Gomes Santos", "cat": "Honorários", "contra": "LILIAN GOMES DOS SANTOS", "cli": "LILIAN GOMES DOS SANTOS", "val": 486.3, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "27/06", "desc": "Honorários cliente Roberto Nazareno", "cat": "Honorários", "contra": "Roberto Nazareno Abuquerque da Silva", "cli": "Roberto Nazareno Abuquerque da Silva", "val": 150.0, "tipo": "Entrada", "grp": "Roberto Nazareno"}, {"data": "30/06", "desc": "Assessoria financeira - referente ao mês de junho 2026", "cat": "Assessoria Financeira", "contra": "LFC CONTABILIDADE LTDA", "cli": "LFC CONTABILIDADE LTDA", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "30/06", "desc": "Conta de Energia Elétrica (Referente a Jun/2026)", "cat": "Energia elétrica", "contra": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "cli": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A", "val": 376.18, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "30/06", "desc": "DAM - Parcelamento TLPL/DA (Taxa de Licença - Parcela 01/10)", "cat": "Parcelamento TLPL", "contra": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "cli": "Secretaria de Finanças da Prefeitura Municipal de Belém (SEFIN)", "val": 235.53, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "30/06", "desc": "Repasse honorários PARAWARA (70%) - sócia Stephanie Brito", "cat": "Honorários", "contra": "STEPHANIE MACHADO VIEIRA BRITO", "cli": "STEPHANIE MACHADO VIEIRA BRITO", "val": 840.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "30/06", "desc": "Doação voluntária da sócia Julyanne Macedo", "cat": "Doação", "contra": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "cli": "JULYANNE CRISTINE BARBOSA DE MACEDO DOS SANTOS", "val": 300.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "30/06", "desc": "Repasse honorários ACESA (70%) - sócio Vinícius Machado", "cat": "Honorários", "contra": "VINÍCIUS BRITO DA SILVA MACHADO", "cli": "VINÍCIUS BRITO DA SILVA MACHADO", "val": 3500.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "30/06", "desc": "Bolsa de estágio Junho 2026", "cat": "Bolsa Estágio", "contra": "Maire Silva da Silva", "cli": "Maire Silva da Silva", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/06", "desc": "Bolsa de estágio Junho 2026", "cat": "Bolsa Estágio", "contra": "Ronaldo Alexandre Maues da Graca", "cli": "Ronaldo Alexandre Maues da Graca", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/06", "desc": "Assessoria de comunicação Junho 2026", "cat": "Marketing", "contra": "Ana Teresa Macedo Alves dos Santos", "cli": "Ana Teresa Macedo Alves dos Santos", "val": 300.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "30/06", "desc": "Honorários cliente ACESA (Rede Agro é Fogo)", "cat": "Honorários", "contra": "ASSOCIAÇÃO COMUNITÁRIA DE EDUCAÇÃO EM SAÚDE E AGRICULTURA", "cli": "ASSOCIAÇÃO COMUNITÁRIA DE EDUCAÇÃO EM SAÚDE E AGRICULTURA", "val": 5000.0, "tipo": "Entrada", "grp": "ACESA - Rede Agro e Fogo"}], "Jul": [{"data": "04/07", "desc": "Aporte do sócio Antonio Alberto", "cat": "Doação", "contra": "Antonio Alberto Pimentel", "cli": "", "val": 1000.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "10/07", "desc": "Honorários mensais PARAWARA (contrato MSJM)", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "16/07", "desc": "Honorários cliente Marina Ara de Farias", "cat": "Honorários", "contra": "Marina Ara de Farias", "cli": "Marina Farias", "val": 368.5, "tipo": "Entrada", "grp": "Marina Ara de Farias"}, {"data": "16/07", "desc": "Aporte da sócia Stephanie Brito", "cat": "Doação", "contra": "Stephanie Brito", "cli": "", "val": 222.72, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "18/07", "desc": "Honorario complementar PARAWARA", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 230.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "29/07", "desc": "Honorários cliente Lilian Gomes Santos", "cat": "Honorários", "contra": "Lilian Gomes Santos", "cli": "Lilian Gomes Santos", "val": 486.3, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "29/07", "desc": "Honorários cliente ACESA - Rede Agro e Fogo", "cat": "Honorários", "contra": "ACESA", "cli": "ACESA", "val": 5000.0, "tipo": "Entrada", "grp": "ACESA - Rede Agro e Fogo"}, {"data": "31/07", "desc": "Honorários cliente CIMI", "cat": "Honorários", "contra": "CIMI", "cli": "CIMI", "val": 8000.0, "tipo": "Entrada", "grp": "CIMI"}, {"data": "31/07", "desc": "Doação voluntária da sócia Julyanne", "cat": "Doação", "contra": "Julyanne Macedo", "cli": "", "val": 300.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "02/07", "desc": "Mensalidade Sistema Astrea", "cat": "Sistema Astrea", "contra": "Aurum Softmatic", "cli": "", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "12/07", "desc": "Repasse honorários PARAWARA (ref. junho) 70% - sócia Stephanie", "cat": "Honorários", "contra": "Stephanie Brito", "cli": "PARAWARA", "val": 820.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "20/07", "desc": "Repasse honorários CIMI (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 5600.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "28/07", "desc": "Aluguel Julho 2026", "cat": "Aluguel", "contra": "Cristiane Freitas", "cli": "", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "28/07", "desc": "Internet Claro Julho 2026", "cat": "Internet", "contra": "Claro", "cli": "", "val": 129.19, "tipo": "Saida", "grp": "Internet"}, {"data": "28/07", "desc": "Assessoria Financeira LFC", "cat": "Assessoria Financeira", "contra": "LFC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "28/07", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "28/07", "desc": "Repasse honorários Lilian Gomes (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Lilian Gomes Santos", "val": 340.41, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "28/07", "desc": "Repasse honorários Marina Farias (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Marina Farias", "val": 257.95, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "30/07", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/07", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/07", "desc": "Repasse honorários ACESA (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "ACESA", "val": 3500.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "31/07", "desc": "Assessoria de comunicação Julho 2026", "cat": "Marketing", "contra": "Ana Teresa", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "31/07", "desc": "DARF - Parcelamento PGFN (parcela 1)", "cat": "Tributos", "contra": "PGFN", "cli": "", "val": 731.54, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "31/07", "desc": "DARF - Parcelamento PGFN (parcela 2)", "cat": "Tributos", "contra": "PGFN", "cli": "", "val": 731.54, "tipo": "Saida", "grp": "Tributos e parcelamentos"}], "Ago": [{"data": "03/08", "desc": "Honorários cliente Marina Ara de Farias", "cat": "Honorários", "contra": "Marina Ara de Farias", "cli": "Marina Farias", "val": 368.5, "tipo": "Entrada", "grp": "Marina Ara de Farias"}, {"data": "10/08", "desc": "Honorários mensais PARAWARA", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "20/08", "desc": "Aporte do sócio Antonio Alberto", "cat": "Doação", "contra": "Antonio Pimentel", "cli": "", "val": 1000.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "26/08", "desc": "Honorários cliente Cleidy Borges da Silva", "cat": "Honorários", "contra": "Cleidy Borges", "cli": "Cleidy Borges", "val": 972.0, "tipo": "Entrada", "grp": "Cleide Borges"}, {"data": "27/08", "desc": "Honorários cliente Lilian Gomes Santos", "cat": "Honorários", "contra": "Lilian Gomes Santos", "cli": "Lilian Gomes Santos", "val": 486.3, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "20/08", "desc": "Honorários cliente CPP - Conselho Pastoral dos Pescadores", "cat": "Honorários", "contra": "CPP", "cli": "CPP", "val": 5000.0, "tipo": "Entrada", "grp": "CPP"}, {"data": "13/08", "desc": "Honorários cliente CIMI", "cat": "Honorários", "contra": "CIMI", "cli": "CIMI", "val": 8000.0, "tipo": "Entrada", "grp": "CIMI"}, {"data": "31/08", "desc": "Honorários cliente ACESA - Rede Agro e Fogo", "cat": "Honorários", "contra": "ACESA", "cli": "ACESA", "val": 5000.0, "tipo": "Entrada", "grp": "ACESA - Rede Agro e Fogo"}, {"data": "31/08", "desc": "Doação voluntária da sócia Julyanne", "cat": "Doação", "contra": "Julyanne Macedo", "cli": "", "val": 300.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "11/08", "desc": "Reembolso resma de papel A4", "cat": "Despesas Diversas", "contra": "Reembolso", "cli": "", "val": 26.5, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "11/08", "desc": "Repasse honorários PARAWARA (ref. julho) - sócia Stephanie", "cat": "Honorários", "contra": "Stephanie Brito", "cli": "PARAWARA", "val": 840.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "11/08", "desc": "Repasse honorários Lilian Gomes (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Lilian Gomes Santos", "val": 340.41, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "11/08", "desc": "Repasse honorários Marina Farias (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Marina Farias", "val": 257.95, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "15/08", "desc": "Repasse honorários CIMI (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 5600.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "18/08", "desc": "Mensalidade Sistema Astrea", "cat": "Sistema Astrea", "contra": "Aurum Softmatic", "cli": "", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "20/08", "desc": "DAS Simples Nacional (competência jul/2026)", "cat": "Tributos", "contra": "Receita Federal", "cli": "", "val": 585.01, "tipo": "Saida", "grp": "Tributos e parcelamentos"}, {"data": "20/08", "desc": "Internet Claro Agosto 2026", "cat": "Internet", "contra": "Claro", "cli": "", "val": 132.11, "tipo": "Saida", "grp": "Internet"}, {"data": "20/08", "desc": "Energia Elétrica Equatorial Agosto 2026", "cat": "Energia Elétrica", "contra": "Equatorial", "cli": "", "val": 319.58, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "20/08", "desc": "Energia Elétrica Equatorial Agosto 2026 (2a unidade)", "cat": "Energia Elétrica", "contra": "Equatorial", "cli": "", "val": 254.55, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "20/08", "desc": "Aluguel Agosto 2026", "cat": "Aluguel", "contra": "Cristiane Freitas", "cli": "", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "20/08", "desc": "Repasse honorários CPP (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "CPP", "val": 3500.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "24/08", "desc": "Google (assinatura)", "cat": "Assinaturas", "contra": "Google", "cli": "", "val": 99.99, "tipo": "Saida", "grp": "Assinaturas"}, {"data": "31/08", "desc": "Repasse honorários ACESA (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "ACESA", "val": 3500.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "31/08", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/08", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/08", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Estagiario", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/08", "desc": "Assessoria de comunicação Agosto 2026", "cat": "Marketing", "contra": "Ana Teresa", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "31/08", "desc": "Assessoria Financeira LFC", "cat": "Assessoria Financeira", "contra": "LFC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}], "Set": [{"data": "04/09", "desc": "Honorários cliente Marina Ara de Farias", "cat": "Honorários", "contra": "Marina Ara de Farias", "cli": "Marina Farias", "val": 368.5, "tipo": "Entrada", "grp": "Marina Ara de Farias"}, {"data": "10/09", "desc": "Honorários mensais PARAWARA", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 1200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "29/09", "desc": "Honorários cliente CIMI", "cat": "Honorários", "contra": "CIMI", "cli": "CIMI", "val": 8000.0, "tipo": "Entrada", "grp": "CIMI"}, {"data": "30/09", "desc": "Honorários cliente ACESA - Rede Agro e Fogo", "cat": "Honorários", "contra": "ACESA", "cli": "ACESA", "val": 5000.0, "tipo": "Entrada", "grp": "ACESA - Rede Agro e Fogo"}, {"data": "29/09", "desc": "Honorários cliente Lilian Gomes Santos (setembro)", "cat": "Honorários", "contra": "Lilian Gomes Santos", "cli": "Lilian Gomes Santos", "val": 275.1, "tipo": "Entrada", "grp": "Lilian Gomes Santos"}, {"data": "29/09", "desc": "Honorários ação Maravilha (recebidos via Vinícius)", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "Ação Maravilha", "val": 2800.0, "tipo": "Entrada", "grp": "Ação Maravilha (regularização fundiária)"}, {"data": "set", "desc": "Honorários ação Maravilha - 14 Pix de R$200 (clientes)", "cat": "Honorários", "contra": "Clientes ação Maravilha", "cli": "Ação Maravilha", "val": 2800.0, "tipo": "Entrada", "grp": "Ação Maravilha (regularização fundiária)"}, {"data": "02/09", "desc": "Agua (reembolso)", "cat": "Despesas Diversas", "contra": "Reembolso", "cli": "", "val": 10.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "02/09", "desc": "Conserto da pia - mao de obra e material", "cat": "Despesas Diversas", "contra": "Reembolso", "cli": "", "val": 120.0, "tipo": "Saida", "grp": "Despesas diversas"}, {"data": "03/09", "desc": "Facebook Ads (marketing)", "cat": "Marketing", "contra": "Facebook", "cli": "", "val": 1750.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "10/09", "desc": "Mensalidade Sistema Astrea", "cat": "Sistema Astrea", "contra": "Aurum Software", "cli": "", "val": 371.18, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "10/09", "desc": "Reembolso Mega Ads (marketing) - sócio Marllington - parcela 1/3", "cat": "Marketing", "contra": "Marllington Will", "cli": "", "val": 2662.41, "tipo": "Saida", "grp": "Marketing"}, {"data": "14/09", "desc": "Repasse CIMI 15% complementar (ref. julho) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 1200.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "14/09", "desc": "Repasse CIMI 15% complementar (ref. agosto) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 1200.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "14/09", "desc": "Repasse honorários PARAWARA (70%) - sócia Stephanie", "cat": "Honorários", "contra": "Stephanie Brito", "cli": "PARAWARA", "val": 840.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "21/09", "desc": "Servicos contábeis - NBC Contabilidade", "cat": "Assessoria Financeira", "contra": "NBC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "23/09", "desc": "Aluguel Setembro 2026", "cat": "Aluguel", "contra": "Cristiane Freitas", "cli": "", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "29/09", "desc": "Repasse honorários Lilian Gomes (70%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Lilian Gomes Santos", "val": 340.41, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "29/09", "desc": "Repasse honorários Cleide Borges (85%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Cleide Borges", "val": 826.2, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "29/09", "desc": "Repasse honorários CIMI (85%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 6800.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "30/09", "desc": "Assessoria Financeira LFC", "cat": "Assessoria Financeira", "contra": "LFC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "30/09", "desc": "Repasse honorários ACESA (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "ACESA", "val": 3500.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "30/09", "desc": "Energia Elétrica Equatorial Setembro 2026", "cat": "Energia Elétrica", "contra": "Equatorial", "cli": "", "val": 537.1, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "30/09", "desc": "Bolsa de estágio (valor maior no mes) - Maire Silva", "cat": "Bolsa Estágio", "contra": "Maire Silva", "cli": "", "val": 1200.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/09", "desc": "Bolsa de estágio (valor maior no mes) - Ronaldo", "cat": "Bolsa Estágio", "contra": "Ronaldo Alexandre", "cli": "", "val": 1200.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "30/09", "desc": "Repasse honorários caso Maravilha - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "Ação Maravilha", "val": 3870.0, "tipo": "Saida", "grp": "Vinícius Machado"}], "Out": [{"data": "16/10", "desc": "Honorários cliente Fábio Barros", "cat": "Honorários", "contra": "Fábio Barros", "cli": "Fábio Barros", "val": 1000.0, "tipo": "Entrada", "grp": "Fábio Barros"}, {"data": "22/10", "desc": "Honorários PARAWARA - contrato/projeto especifico", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 8200.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "23/10", "desc": "Honorários cliente PARAWARA (complemento)", "cat": "Honorários", "contra": "PARAWARA", "cli": "PARAWARA", "val": 630.0, "tipo": "Entrada", "grp": "PARAWARA"}, {"data": "30/10", "desc": "Honorários cliente ACESA - Rede Agro e Fogo", "cat": "Honorários", "contra": "ACESA", "cli": "ACESA", "val": 5000.0, "tipo": "Entrada", "grp": "ACESA - Rede Agro e Fogo"}, {"data": "30/10", "desc": "Doação voluntária da sócia Julyanne", "cat": "Doação", "contra": "Julyanne Macedo", "cli": "", "val": 300.0, "tipo": "Entrada", "grp": "Aporte / doação de sócio"}, {"data": "out", "desc": "Honorários ação Maravilha - 6 Pix de R$200 (clientes)", "cat": "Honorários", "contra": "Clientes ação Maravilha", "cli": "Ação Maravilha", "val": 1200.0, "tipo": "Entrada", "grp": "Ação Maravilha (regularização fundiária)"}, {"data": "02/10", "desc": "Mensalidade Sistema Astrea", "cat": "Sistema Astrea", "contra": "Aurum Softmatic", "cli": "", "val": 402.73, "tipo": "Saida", "grp": "Sistema Astrea"}, {"data": "06/10", "desc": "Repasse honorários Lilian Gomes (30% - excecao) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Lilian Gomes Santos", "val": 192.57, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "06/10", "desc": "Reembolso de doação - festa da comunidade São Raimundo (sócio Antonio Alberto)", "cat": "Doação", "contra": "Antonio Pimentel", "cli": "", "val": 179.0, "tipo": "Saida", "grp": "Doacoes"}, {"data": "13/10", "desc": "Facebook Ads (marketing)", "cat": "Marketing", "contra": "Facebook", "cli": "", "val": 875.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "13/10", "desc": "Reembolso Mega Ads (marketing) - sócio Marllington - parcela 2/3", "cat": "Marketing", "contra": "Marllington Will", "cli": "", "val": 2662.41, "tipo": "Saida", "grp": "Marketing"}, {"data": "13/10", "desc": "Aluguel Outubro 2026", "cat": "Aluguel", "contra": "Cristiane Freitas", "cli": "", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "17/10", "desc": "Internet Claro Outubro 2026", "cat": "Internet", "contra": "Claro", "cli": "", "val": 261.43, "tipo": "Saida", "grp": "Internet"}, {"data": "19/10", "desc": "Repasse honorários Fábio Barros (85%) - sócio Antonio", "cat": "Honorários", "contra": "Antonio Pimentel", "cli": "Fábio Barros", "val": 850.0, "tipo": "Saida", "grp": "Antonio Pimentel"}, {"data": "19/10", "desc": "Energia Elétrica Equatorial Outubro 2026", "cat": "Energia Elétrica", "contra": "Equatorial", "cli": "", "val": 405.67, "tipo": "Saida", "grp": "Energia Elétrica"}, {"data": "20/10", "desc": "Repasse honorários CIMI (85%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "CIMI", "val": 6800.0, "tipo": "Saida", "grp": "Vinícius Machado"}, {"data": "26/10", "desc": "Servicos contábeis - NBC Contabilidade", "cat": "Assessoria Financeira", "contra": "NBC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "31/10", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Alessandra", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/10", "desc": "Assessoria Financeira LFC", "cat": "Assessoria Financeira", "contra": "LFC Contabilidade", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Assessoria Financeira"}, {"data": "31/10", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Ronaldo Alexandre", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/10", "desc": "Bolsa de estágio", "cat": "Bolsa Estágio", "contra": "Maire Silva", "cli": "", "val": 500.0, "tipo": "Saida", "grp": "Bolsa Estágio"}, {"data": "31/10", "desc": "Assessoria de comunicação Outubro 2026", "cat": "Marketing", "contra": "Ana Teresa", "cli": "", "val": 300.0, "tipo": "Saida", "grp": "Marketing"}, {"data": "31/10", "desc": "Repasse honorários ACESA (70%) - sócio Vinícius", "cat": "Honorários", "contra": "Vinícius Machado", "cli": "ACESA", "val": 3500.0, "tipo": "Saida", "grp": "Vinícius Machado"}]}, "tot": {"hon": 154011.53, "rep": 110793.91, "desp": 55431.73, "outras": 6336.21, "margem": 43217.62, "margempct": 28.1, "res": -4874.09}, "sem": {"hon": 81226.33, "rep": 56318.01, "desp": 26842.43, "margem": 24908.32, "res": 2283.19}, "saldo_ini_ano": 16250.9, "saldo_fim_out": 11376.81, "ranking": [{"cliente": "PARAWARA", "socio": "Vinícius / Stephanie", "val": 47730.0}, {"cliente": "ACESA - Rede Agro e Fogo", "socio": "Vinícius Machado", "val": 25000.0}, {"cliente": "CIMI", "socio": "Vinícius Machado", "val": 24000.0}, {"cliente": "Instituto Socioambiental", "socio": "Vinícius Machado", "val": 20000.0}, {"cliente": "Marco Apolo Santana Leão", "socio": "Antonio Pimentel", "val": 8000.0}, {"cliente": "Ação Maravilha (regularização fundiária)", "socio": "Caso coletivo", "val": 6800.0}, {"cliente": "CPP", "socio": "Antonio Pimentel", "val": 5000.0}, {"cliente": "Roberto Nazareno", "socio": "Antonio Pimentel", "val": 4800.0}, {"cliente": "Lilian Gomes Santos", "socio": "Antonio Pimentel", "val": 4377.9}, {"cliente": "SDDH", "socio": "Antonio Pimentel", "val": 2500.0}, {"cliente": "Marina Ara de Farias", "socio": "Antonio Pimentel", "val": 1105.5}, {"cliente": "Gratificação / ação adicional", "socio": "Julyanne Macedo", "val": 1026.13}, {"cliente": "Francinete P. Leão de Sales", "socio": "Marllington Will", "val": 1000.0}, {"cliente": "Fábio Barros", "socio": "Antonio Pimentel", "val": 1000.0}, {"cliente": "Cleide Borges", "socio": "Antonio Pimentel", "val": 972.0}, {"cliente": "Mayka Danielle B. Amaral", "socio": "Julyanne Macedo", "val": 700.0}], "despesas_cat": [{"cat": "Repasses aos sócios", "val": 110793.91}, {"cat": "Aluguel", "val": 13750.0}, {"cat": "Tributos e parcelamentos", "val": 9714.62}, {"cat": "Marketing", "val": 9149.82}, {"cat": "Bolsa Estágio", "val": 7900.0}, {"cat": "Sistema Astrea", "val": 3743.35}, {"cat": "Assessoria Financeira", "val": 3600.0}, {"cat": "Energia Elétrica", "val": 3036.09}, {"cat": "Doacoes", "val": 1979.0}, {"cat": "Internet", "val": 1300.54}, {"cat": "Despesas diversas", "val": 1158.32}, {"cat": "Assinaturas", "val": 99.99}], "socios_caixa": [{"socio": "Vinícius Machado", "receita": 29740.0, "repasse": 20828.0, "caixa": 8912.0, "pct": 53.7}, {"socio": "Antonio Alberto (Pimentel)", "receita": 16395.3, "repasse": 11476.71, "caixa": 4918.59, "pct": 29.6}, {"socio": "Stephanie (Machado/Brito)", "receita": 8250.0, "repasse": 5775.0, "caixa": 2475.0, "pct": 14.9}, {"socio": "Marllington (Will)", "receita": 1000.0, "repasse": 700.0, "caixa": 300.0, "pct": 1.8}], "repasses_socio": [{"socio": "Vinícius Machado", "val": 80038.0}, {"socio": "Antonio Pimentel", "val": 19615.77}, {"socio": "Stephanie Brito", "val": 9591.0}, {"socio": "Julyanne Macedo", "val": 849.14}, {"socio": "Marllington Will", "val": 700.0}], "novembro": {"ag": {"hon": 0, "rep": 5720.0, "desp": 5112.41, "outras": 0, "res": -10832.41, "mes": "Nov", "margem": -5720.0, "sini": 11376.81, "sfim": 544.4}, "itens": [{"data": "09/11", "desc": "Repasse honorários PARAWARA (70% do recebido) - sócia Stephanie", "cat": "Honorários", "contra": "Stephanie Brito", "cli": "PARAWARA", "val": 4900.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "09/11", "desc": "Repasse honorários PARAWARA out/2026 (70%) - sócia Stephanie", "cat": "Honorários", "contra": "Stephanie Brito", "cli": "PARAWARA", "val": 820.0, "tipo": "Saida", "grp": "Stephanie Brito"}, {"data": "09/11", "desc": "Aluguel Novembro 2026", "cat": "Aluguel", "contra": "Cristiane Freitas", "cli": "", "val": 1250.0, "tipo": "Saida", "grp": "Aluguel"}, {"data": "09/11", "desc": "Reembolso Mega Ads (marketing) - sócio Marllington - parcela 3/3", "cat": "Marketing", "contra": "Marllington Will", "cli": "", "val": 2662.41, "tipo": "Saida", "grp": "Marketing"}, {"data": "12/11", "desc": "Custeio de viagem - assembleia das mulheres indígenas da Volta Grande do Xingu (sócio Vinícius)", "cat": "Despesas Diversas", "contra": "Vinícius Machado", "cli": "", "val": 1200.0, "tipo": "Saida", "grp": "Despesas diversas"}]}};
+const BRL = v => (v<0?'-':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BRL0 = v => 'R$ '+Math.round(v).toLocaleString('pt-BR');
+const el = id => document.getElementById(id);
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+
+/* ---------- tema ---------- */
+function applyInkHeader(){
+ const dark = document.documentElement.getAttribute('data-theme')==='dark' ||
+   (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches);
+ el('topbar').classList.toggle('dark-ink',dark);
+ el('dhead').classList.toggle('dark-ink',dark);
+}
+el('themebtn').addEventListener('click',()=>{
+ const cur=document.documentElement.getAttribute('data-theme');
+ const next = cur==='dark'?'light':(cur==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+ document.documentElement.setAttribute('data-theme',next);
+ try{localStorage.setItem('mbwmp_theme',next)}catch(e){}
+ applyInkHeader(); renderAll();
+});
+try{const t=localStorage.getItem('mbwmp_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+
+/* ---------- KPIs ---------- */
+const T=DATA.tot;
+const kpiDefs=[
+ {k:'hon', lab:'Receita de honorários', val:BRL0(T.hon), foot:'10 meses &middot; clientes', cls:''},
+ {k:'margem', lab:'Margem de contribuição', val:BRL0(T.margem), foot:T.margempct+'% da receita', cls:''},
+ {k:'rep', lab:'Repasses aos sócios', val:BRL0(T.rep), foot:Math.round(T.rep/T.hon*100)+'% da receita', cls:''},
+ {k:'desp', lab:'Despesas operacionais', val:BRL0(T.desp), foot:'estrutura + tributos + marketing', cls:''},
+ {k:'res', lab:'Resultado de caixa', val:BRL0(T.res), foot:(T.res>=0?'superávit':'em investimento')+' acumulado', cls:T.res>=0?'pos':'neg'},
+ {k:'saldo', lab:'Saldo em conta', val:BRL0(DATA.saldo_fim_out), foot:'em 31/out &middot; conta Inter', cls:''},
+ {k:'clientes', lab:'Clientes ativos', val:DATA.ranking.length, foot:'com honorários no ano', cls:''},
+];
+function renderKpis(){
+ el('kpis').innerHTML=kpiDefs.map(d=>`
+  <div class="kpi" tabindex="0" role="button" data-k="${d.k}">
+   <span class="exp">&#8599;</span>
+   <div class="lab">${d.lab}</div>
+   <div class="val ${d.cls}">${d.val}</div>
+   <div class="foot">${d.foot}</div>
+  </div>`).join('');
+ document.querySelectorAll('.kpi').forEach(n=>{
+  n.addEventListener('click',()=>openKpi(n.dataset.k));
+  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openKpi(n.dataset.k);}});
+ });
+}
+
+/* ---------- Charts ---------- */
+let chMensal=null, chDesp=null;
+const SERIES={hon:'#1b7a4b', rep:'#b08a2e', res:'#2a78d6'};
+function renderMensal(){
+ const ink=css('--mut'), grid=css('--bd');
+ const labels=DATA.serie.map(d=>d.mes);
+ el('leg-mensal').innerHTML=
+  `<span><span class="sw" style="background:${SERIES.hon}"></span>Honorários</span>`+
+  `<span><span class="sw" style="background:${SERIES.rep}"></span>Repasses</span>`+
+  `<span><span class="sw" style="background:${SERIES.res};border-radius:50%"></span>Resultado de caixa</span>`;
+ if(chMensal)chMensal.destroy();
+ chMensal=new Chart(el('cMensal'),{
+  data:{labels,datasets:[
+   {type:'bar',label:'Honorários',data:DATA.serie.map(d=>d.hon),backgroundColor:SERIES.hon,borderRadius:4,maxBarThickness:22,order:2},
+   {type:'bar',label:'Repasses',data:DATA.serie.map(d=>d.rep),backgroundColor:SERIES.rep,borderRadius:4,maxBarThickness:22,order:2},
+   {type:'line',label:'Resultado',data:DATA.serie.map(d=>d.res),borderColor:SERIES.res,backgroundColor:SERIES.res,borderWidth:2,tension:.3,pointRadius:4,pointHoverRadius:6,order:1},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+   onClick:(e,els)=>{if(els.length){openMes(DATA.serie[els[0].index].mes);}},
+   onHover:(e,els)=>{e.native.target.style.cursor=els.length?'pointer':'default';},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+BRL(c.parsed.y)}}},
+   scales:{
+    x:{grid:{display:false},ticks:{color:ink,font:{size:12}}},
+    y:{grid:{color:grid},ticks:{color:ink,font:{size:11},callback:v=>'R$ '+(v/1000)+'k'}}
+   }}
+ });
+}
+function renderDesp(){
+ const cats=DATA.despesas_cat;
+ const pal=['#1b7a4b','#b08a2e','#2a78d6','#d95926','#6250d6','#199e70','#c98500','#e34948','#8a948e','#5dcaa5','#d55181'];
+ el('leg-desp').innerHTML=cats.slice(0,6).map((c,i)=>
+  `<span><span class="sw" style="background:${pal[i%pal.length]}"></span>${c.cat}</span>`).join('');
+ if(chDesp)chDesp.destroy();
+ chDesp=new Chart(el('cDesp'),{type:'doughnut',
+  data:{labels:cats.map(c=>c.cat),datasets:[{data:cats.map(c=>c.val),backgroundColor:cats.map((_,i)=>pal[i%pal.length]),borderWidth:2,borderColor:css('--card')}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+   onClick:(e,els)=>{if(els.length){openCat(cats[els[0].index].cat);}},
+   onHover:(e,els)=>{e.native.target.style.cursor=els.length?'pointer':'default';},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+BRL(c.parsed)}}}}
+ });
+}
+
+/* ---------- barras HTML ---------- */
+function renderRanking(){
+ const mx=Math.max(...DATA.ranking.map(r=>r.val));
+ el('ranking').innerHTML=DATA.ranking.map(r=>`
+  <div class="brow" data-cli="${encodeURIComponent(r.cliente)}">
+   <div class="bmeta"><span class="bname">${r.cliente}</span><span class="bval">${BRL0(r.val)}</span></div>
+   <div class="btrack"><div class="bfill" style="width:${Math.max(3,r.val/mx*100)}%"></div></div>
+   <div class="bsoc">${r.socio||'&nbsp;'}</div>
+  </div>`).join('');
+ document.querySelectorAll('#ranking .brow').forEach(n=>n.addEventListener('click',()=>openCliente(decodeURIComponent(n.dataset.cli))));
+}
+function renderSocios(){
+ const mx=Math.max(...DATA.socios_caixa.map(s=>s.caixa));
+ el('socios').innerHTML=DATA.socios_caixa.map(s=>`
+  <div class="brow">
+   <div class="bmeta"><span class="bname">${s.socio}</span><span class="bval">${BRL0(s.caixa)}</span></div>
+   <div class="btrack"><div class="bfill" style="width:${Math.max(3,s.caixa/mx*100)}%"></div></div>
+   <div class="bsoc">${s.pct}% do caixa gerado &middot; receita ${BRL0(s.receita)}</div>
+  </div>`).join('');
+ const mx2=Math.max(...DATA.repasses_socio.map(s=>s.val));
+ el('repsoc').innerHTML=DATA.repasses_socio.map(s=>`
+  <div class="brow">
+   <div class="bmeta"><span class="bname">${s.socio}</span><span class="bval">${BRL0(s.val)}</span></div>
+   <div class="btrack"><div class="bfill" style="width:${Math.max(3,s.val/mx2*100)}%;background:var(--ouro)"></div></div>
+  </div>`).join('');
+}
+
+/* ---------- Drawer ---------- */
+function openDrawer(title,sub,html){
+ el('dtitle').innerHTML=title; el('dsub').innerHTML=sub; el('dbody').innerHTML=html;
+ el('drawer').classList.add('on'); el('scrim').classList.add('on');
+ el('drawer').setAttribute('aria-hidden','false'); el('dbody').scrollTop=0;
+}
+function closeDrawer(){el('drawer').classList.remove('on');el('scrim').classList.remove('on');el('drawer').setAttribute('aria-hidden','true');}
+el('dclose').addEventListener('click',closeDrawer);
+el('scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+function stat(l,v,cls){return `<div class="stat"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;}
+function itemsTable(items){
+ return `<table class="dtable"><thead><tr><th>Data</th><th>Lancamento</th><th class="num">Valor</th></tr></thead><tbody>`+
+  items.map(x=>`<tr>
+    <td class="mono">${x.data}</td>
+    <td>${x.desc}<div style="color:var(--mut2);font-size:11.5px;margin-top:2px">${x.cat}${x.cli?(' &middot; '+x.cli):''}</div></td>
+    <td class="num"><span class="pill ${x.tipo==='Entrada'?'e':'s'}">${x.tipo==='Entrada'?'+':'-'} ${BRL(x.val)}</span></td>
+   </tr>`).join('')+`</tbody></table>`;
+}
+
+function cascade(d){
+ let rows=[
+  ['Honorários recebidos dos clientes', d.hon, '+', 'pos'],
+  ['(-) Repasses aos sócios responsáveis', -d.rep, '-', ''],
+  ['(-) Despesas para manter o escritório', -d.desp, '-', ''],
+ ];
+ if(d.outras>0) rows.push(['(+) Aportes e doações dos sócios', d.outras, '+', 'pos']);
+ const led=d.hon+d.outras-d.rep-d.desp, concil=Math.round((d.res-led)*100)/100;
+ if(Math.abs(concil)>=0.01) rows.push(['(&plusmn;) Conciliação com o extrato (caixa vs. competência)', concil, (concil>=0?'+':'-'), (concil>=0?'pos':'neg')]);
+ let h='<div class="casc">';
+ rows.forEach(r=>{h+=`<div class="crow"><span class="cl">${r[0]}</span><span class="cv ${r[3]}">${r[2]} ${BRL(Math.abs(r[1]))}</span></div>`;});
+ h+=`<div class="crow tot"><span class="cl">= Resultado de caixa do mês</span><span class="cv ${d.res>=0?'pos':'neg'}">${BRL(d.res)}</span></div>`;
+ return h+'</div>';
+}
+function openMes(mes){
+ const d=DATA.serie.find(s=>s.mes===mes);
+ const resTxt = d.res>=0 ? 'sobrou <b class="pos">'+BRL(d.res)+'</b> no caixa' : 'faltou <b class="neg">'+BRL(Math.abs(d.res))+'</b> no caixa (mês no vermelho)';
+ let body=`<div class="howto">O escritório recebeu <b>${BRL0(d.hon)}</b> de honorários, devolveu <b>${BRL0(d.rep)}</b> aos sócios responsáveis (repasses) e gastou <b>${BRL0(d.desp)}</b> para manter a estrutura (aluguel, bolsas, sistema, tributos). No fim, ${resTxt}.</div>`;
+ body+=cascade(d);
+ body+=`<div class="saldoline"><span><i>Saldo em conta</i></span><span>${BRL(d.sini)} <b>&rarr;</b> <b class="${d.sfim<0?'neg':''}">${BRL(d.sfim)}</b></span></div>`;
+ if(DATA.detalhe[mes]){
+  const items=DATA.detalhe[mes];
+  const ent=items.filter(x=>x.tipo==='Entrada'), sai=items.filter(x=>x.tipo==='Saida');
+  body+=`<div class="dsection-t">Entradas &mdash; o que entrou (${ent.length})</div>`+itemsTable(ent);
+  body+=`<div class="dsection-t">Saídas &mdash; o que saiu (${sai.length})</div>`+itemsTable(sai);
+ }else{
+  body+=`<p style="color:var(--mut);font-size:12.8px">Os lançamentos individuais deste mês estão no fechamento consolidado do 1&ordm; semestre (demonstrativo). A <b>margem de contribuição</b> &mdash; o que sobra dos honorários só depois dos repasses, antes das despesas &mdash; foi de <b>${BRL(d.margem)}</b> (${d.margempct}% da receita).</p>`;
+ }
+ openDrawer(mes+' / 2026', 'Resultado do mês, passo a passo', body);
+}
+function openKpi(k){
+ const S=DATA.serie;
+ if(k==='saldo'){
+  const varc=DATA.saldo_fim_out-DATA.saldo_ini_ano;
+  openDrawer('Saldo em conta','Conta Inter &middot; evolução mensal',
+   `<div class="howto">Os saldos são os <b>valores reais do extrato Inter</b>, conferidos mês a mês: início do ano <b>${BRL(DATA.saldo_ini_ano)}</b> (01/01) e fim de outubro <b>${BRL(DATA.saldo_fim_out)}</b>. O resultado de cada mês é a variação real da conta.</div>`+
+   `<div class="statline">${stat('Início do ano',BRL0(DATA.saldo_ini_ano))}${stat('Fim de outubro',BRL0(DATA.saldo_fim_out))}${stat('Variação no ano',BRL0(varc),varc>=0?'pos':'neg')}</div>`+
+   `<div class="dsection-t">Saldo mês a mês <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut2)">(clique para abrir)</span></div>`+
+   `<table class="dtable"><thead><tr><th>Mes</th><th class="num">Saldo inicial</th><th class="num">Resultado</th><th class="num">Saldo final</th></tr></thead><tbody>`+
+   S.map(d=>`<tr data-mes="${d.mes}" class="brow"><td>${d.mes}</td><td class="num mono">${BRL(d.sini)}</td><td class="num mono ${d.res<0?'neg':''}">${BRL(d.res)}</td><td class="num mono">${BRL(d.sfim)}</td></tr>`).join('')+`</tbody></table>`);
+  setTimeout(()=>document.querySelectorAll('#dbody tr[data-mes]').forEach(n=>n.addEventListener('click',()=>openMes(n.dataset.mes))),0);
+  return;
+ }
+ if(k==='clientes'){return openDrawer('Clientes ativos','Com honorários registrados em 2026',
+   `<div class="statline">${stat('Clientes',DATA.ranking.length)}${stat('Receita total',BRL0(T.hon))}${stat('Ticket médio',BRL0(T.hon/DATA.ranking.length))}</div>`+
+   `<div class="dsection-t">Ranking completo</div>`+
+   `<table class="dtable"><thead><tr><th>Cliente</th><th>Socio</th><th class="num">Receita</th></tr></thead><tbody>`+
+   DATA.ranking.map(r=>`<tr><td>${r.cliente}</td><td style="color:var(--mut)">${r.socio||''}</td><td class="num mono">${BRL0(r.val)}</td></tr>`).join('')+`</tbody></table>`);}
+ // ---- indicadores de fluxo que viram linhas agrupadas ----
+ if(k==='hon'||k==='rep'||k==='desp'){
+  const cfg={
+   hon:{title:'Receita de honorários',pred:x=>x.tipo==='Entrada'&&x.grp!=='Aporte / doação de sócio'&&FIELD_HON(x),glabel:'Por cliente',gold:false,
+        intro:`Tudo que o escritório <b>recebeu dos clientes</b> no ano: <b>${BRL(T.hon)}</b>. Clique num cliente para ver os pagamentos.`},
+   rep:{title:'Repasses aos sócios',pred:x=>x.tipo==='Saida'&&FIELD_HON(x),glabel:'Por sócio que recebeu',gold:true,
+        intro:`Parte dos honorários <b>devolvida aos sócios responsáveis</b>: <b>${BRL(T.rep)}</b> (${Math.round(T.rep/T.hon*100)}% da receita; padrão 70%, 85% para CIMI, Cleide Borges e Fábio Barros). Clique num sócio para ver cada repasse.`},
+   desp:{title:'Despesas operacionais',pred:x=>x.tipo==='Saida'&&!FIELD_HON(x),glabel:'Por categoria',gold:true,
+        intro:`O que foi gasto para <b>manter o escritório</b> (sem contar repasses): <b>${BRL(T.desp)}</b>. Clique numa categoria para ver os lançamentos.`},
+  }[k];
+  // coleta as linhas do indicador em todos os meses
+  let items=[];
+  DATA.serie.forEach(d=>{(DATA.detalhe[d.mes]||[]).forEach(x=>{if(cfg.pred(x))items.push({...x,data:d.mes+' '+x.data});});});
+  const total=items.reduce((s,x)=>s+x.val,0);
+  const g={}; items.forEach(x=>{g[x.grp]=g[x.grp]||{v:0,n:0};g[x.grp].v+=x.val;g[x.grp].n++;});
+  const groups=Object.entries(g).map(([kk,o])=>({k:kk,v:o.v,n:o.n})).sort((a,b)=>b.v-a.v);
+  const mx=Math.max(...groups.map(x=>x.v));
+  let body=`<div class="howto">${cfg.intro}</div>`;
+  body+=`<div class="statline">${stat('Total no ano',BRL0(total))}${stat('Lançamentos',items.length)}${stat('Média mensal',BRL0(total/10))}</div>`;
+  body+=`<div class="dsection-t">${cfg.glabel} <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut2)">(clique para abrir as linhas)</span></div>`;
+  groups.forEach((gr,i)=>{
+   const lines=items.filter(x=>x.grp===gr.k);
+   body+=`<div class="grp" data-gi="${i}">
+     <div class="gtog"><div class="bmeta"><span class="bname"><span class="gcar">&#9656;</span>${gr.k}</span><span class="bval">${BRL0(gr.v)} <span style="color:var(--mut2);font-weight:400">&middot; ${gr.n}</span></span></div>
+      <div class="btrack"><div class="bfill" style="width:${Math.max(3,gr.v/mx*100)}%;${cfg.gold?'background:var(--ouro)':''}"></div></div></div>
+     <div class="glines">${itemsTable(lines)}</div>
+   </div>`;
+  });
+  openDrawer(cfg.title,'Analítico do ano &middot; jan a out 2026',body);
+  setTimeout(()=>document.querySelectorAll('#dbody .grp .gtog').forEach(n=>n.addEventListener('click',()=>n.parentElement.classList.toggle('open'))),0);
+  return;
+ }
+ // ---- margem e resultado: visao mensal ----
+ const map={margem:['margem','Margem de contribuicao'],res:['res','Resultado de caixa']};
+ const [field,title]=map[k];
+ let head,rows,extra='';
+ if(k==='margem'){
+  head=`<tr><th>Mes</th><th class="num">Honorários</th><th class="num">Repasses</th><th class="num">Margem</th></tr>`;
+  rows=S.map(d=>`<tr data-mes="${d.mes}" class="brow"><td>${d.mes}</td><td class="num mono">${BRL(d.hon)}</td><td class="num mono">${BRL(d.rep)}</td><td class="num mono">${BRL(d.margem)}</td></tr>`).join('');
+  extra=`<div class="howto">Margem de contribuição = <b>honorários menos repasses</b> aos sócios (antes das despesas da estrutura). No ano: <b>${BRL(T.margem)}</b> = ${BRL0(T.hon)} &minus; ${BRL0(T.rep)}, ou seja, <b>${T.margempct}%</b> da receita fica no escritório.</div>`;
+ }else{
+  head=`<tr><th>Mes</th><th class="num">Resultado de caixa</th><th class="num">Saldo final</th></tr>`;
+  rows=S.map(d=>`<tr data-mes="${d.mes}" class="brow"><td>${d.mes}</td><td class="num mono ${d[field]<0?'neg':''}">${BRL(d[field])}</td><td class="num mono">${BRL(d.sfim)}</td></tr>`).join('');
+  extra=`<div class="howto">Resultado de caixa = variação real da conta a cada mês. Acumulado no ano: <b class="${T.res>=0?'pos':'neg'}">${BRL(T.res)}</b>. O 1&ordm; semestre somou ${BRL0(DATA.sem.res)}; o 2&ordm; carrega o investimento em marketing (Mega Ads + Facebook) e os repasses de 85% a clientes grandes.</div>`;
+ }
+ openDrawer(title,'Evolução mensal &middot; clique num mês para ver o detalhe',
+  `<div class="statline">${stat('Total no ano',BRL0(T[field]||0),(k==='res'&&T.res<0)?'neg':'')}${stat('Média mensal',BRL0((T[field]||0)/10))}${stat('1&ordm; semestre',BRL0(DATA.sem[field]||0))}</div>`+
+  extra+
+  `<table class="dtable"><thead>${head}</thead><tbody>${rows}</tbody></table>`);
+ setTimeout(()=>document.querySelectorAll('#dbody tr[data-mes]').forEach(n=>n.addEventListener('click',()=>openMes(n.dataset.mes))),0);
+}
+function FIELD_HON(x){return (x.cat||'').toLowerCase().indexOf('honor')===0;}
+function openCliente(cli){
+ const r=DATA.ranking.find(x=>x.cliente===cli); if(!r)return;
+ let items=[];
+ DATA.serie.forEach(d=>{(DATA.detalhe[d.mes]||[]).forEach(x=>{
+  if(x.tipo==='Entrada'&&x.grp===cli) items.push({...x,data:d.mes+' '+x.data});
+ });});
+ let body=`<div class="statline">${stat('Receita no ano',BRL0(r.val))}${stat('Sócio',r.socio||'-')}${stat('% da carteira',(r.val/T.hon*100).toFixed(1)+'%')}</div>`;
+ if(items.length){
+  body+=`<div class="dsection-t">Pagamentos recebidos (${items.length})</div>`+itemsTable(items);
+ }else{
+  body+=`<p style="color:var(--mut);font-size:13px">Sem lançamentos individuais registrados.</p>`;
+ }
+ openDrawer(cli,'Detalhe do cliente &middot; jan a out 2026',body);
+}
+function openCat(cat){
+ let items=[];
+ DATA.serie.forEach(d=>{(DATA.detalhe[d.mes]||[]).forEach(x=>{
+  if(x.tipo!=='Saida')return;
+  const c=FIELD_HON(x)?'Repasses aos sócios':x.grp;
+  if(c===cat) items.push({...x,data:d.mes+' '+x.data});
+ });});
+ const tot=items.reduce((s,x)=>s+x.val,0);
+ openDrawer(cat,'Saídas &middot; jan a out 2026',
+  `<div class="statline">${stat('Total no ano',BRL0(tot))}${stat('Lançamentos',items.length)}${stat('% das saídas',(tot/(T.rep+T.desp)*100).toFixed(1)+'%')}</div>`+
+  `<div class="dsection-t">Lançamentos (${items.length})</div>`+itemsTable(items));
+}
+
+el('nota-prelim').innerHTML='<strong>Sobre os dados:</strong> cada mês, de janeiro a outubro, vem dos lançamentos reais (Astrea e extrato bancário Inter), com o detalhamento analítico dentro de cada mês. Os <b>saldos em conta são os valores reais do extrato Inter</b>, conferidos mês a mês (jan a out). Novembro está parcial (só as saídas lançadas até 12/11) e será fechado ao final do mês.';
+
+let chSaldo=null;
+function renderSaldo(){
+ const ink=css('--mut'), grid=css('--bd');
+ if(chSaldo)chSaldo.destroy();
+ chSaldo=new Chart(el('cSaldo'),{type:'line',
+  data:{labels:DATA.serie.map(d=>d.mes),datasets:[{label:'Saldo',data:DATA.serie.map(d=>d.sfim),borderColor:'#2a78d6',backgroundColor:'rgba(42,120,214,.12)',fill:true,borderWidth:2,tension:.3,pointRadius:4,pointHoverRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   onClick:(e,els)=>{if(els.length)openMes(DATA.serie[els[0].index].mes);},
+   onHover:(e,els)=>{e.native.target.style.cursor=els.length?'pointer':'default';},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Saldo no fim de '+c.label+': '+BRL(c.parsed.y)}}},
+   scales:{x:{grid:{display:false},ticks:{color:ink,font:{size:12}}},
+    y:{grid:{color:grid},ticks:{color:ink,font:{size:11},callback:v=>'R$ '+(v/1000).toFixed(0)+'k'}}}}
+ });
+}
+function renderNovCard(){
+ const d=DATA.novembro.ag;
+ el('novmini').innerHTML=`<div class="statline" style="margin-bottom:0">
+   ${stat('Entradas até agora',BRL0(d.hon+d.outras))}
+   ${stat('Saídas lançadas',BRL0(d.rep+d.desp))}
+   ${stat('Parcial do mês',BRL0(d.res),d.res>=0?'pos':'neg')}
+   ${stat('Lançamentos',DATA.novembro.itens.length)}
+  </div>`;
+}
+function openNov(){
+ const d=DATA.novembro.ag, items=DATA.novembro.itens;
+ let body=`<div class="howto"><b>Mês em andamento.</b> Estão lançados apenas os comprovantes recebidos até 12/11 &mdash; <b>todas saídas</b> (repasses da PARAWARA, aluguel, marketing e custeio de viagem). O próprio extrato (emitido em 06/11) já marcava saldo de <b>R$ 21.474,11</b>, ou seja, <b>houve entradas no início de novembro</b> que ainda não estão nestes comprovantes. O resultado abaixo é só das saídas que temos e vai melhorar quando as receitas forem registradas.</div>`;
+ body+=cascade(d);
+ body+=`<div class="saldoline"><span><i>Saldo: fim de out &rarr; após estas saídas</i></span><span>${BRL(d.sini)} <b>&rarr;</b> <b class="${d.sfim<0?'neg':''}">${BRL(d.sfim)}</b></span></div>`;
+ body+=`<div class="dsection-t">Lançamentos ja registrados (${items.length})</div>`+itemsTable(items);
+ openDrawer('Novembro / 2026 &mdash; parcial','Prévia do mês em andamento',body);
+}
+el('novcard').addEventListener('click',openNov);
+el('novcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openNov();}});
+
+function renderAll(){renderKpis();renderMensal();renderSaldo();renderDesp();renderRanking();renderSocios();renderNovCard();}
+applyInkHeader(); renderAll();
+window.addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{renderMensal();renderSaldo();renderDesp();},200);});
+</script>
+</body>
+</html>
