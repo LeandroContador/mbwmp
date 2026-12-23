@@ -58,6 +58,8 @@ repl = [
     ("Mayka Danielle B. Amaral", "Macedo"),
     ("Mayka Danielle", "Macedo"),
     ("Mayka", "Macedo"),
+    ("Carlos Augusto Age de Carvalho Junior", "Will"),
+    ("Carlos Augusto", "Will"),
     ("FRANCINETE PALHETA LEÃO DE SALES", "Will"),
     ("Francinete Palheta Leão de Sales", "Will"),
     ("Francinete P. Leão de Sales", "Will"),
@@ -70,6 +72,7 @@ repl = [
     ("Ana Teresa", "Assessoria de comunicação"),
     ("Ronaldo Alexandre Maues da Graca", "Estagiário"),
     ("Ronaldo Alexandre", "Estagiário"),
+    ("MAIRE SILVA DA SILVA", "Estagiário"),
     ("Maire Silva da Silva", "Estagiário"),
     ("Maire Silva", "Estagiário"),
     ("Alessandra", "Estagiário"),
@@ -100,7 +103,8 @@ restos = ["Vinicius","Vinícius","Stephanie","Antonio","Marllington","Julyanne",
           "Lilian","Lillian","Marco Apol","Roberto","Mayka","Cristiane","Bruno",
           "Marina","Fábio","Cleidy","Cleide","Ronaldo","Maire","Alessandra",
           "ANAKELLI","Francinete","Ana Teresa","Leão de Sales","Palheta",
-          "Nicolau","Vilhena","Maues","Pires De Souza"]
+          "Nicolau","Vilhena","Maues","Pires De Souza",
+          "Carlos Augusto","Age de Carvalho","MAIRE"]
 achou = [(k, t.count(k)) for k in restos if t.count(k)]
 if achou:
     print("ATENCAO - nomes pessoais residuais:", achou)
