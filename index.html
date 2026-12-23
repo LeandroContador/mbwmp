@@ -376,8 +376,9 @@ function openMes(mes){
  if(DATA.detalhe[mes]){
   const items=DATA.detalhe[mes];
   const ent=items.filter(x=>x.tipo==='Entrada'), sai=items.filter(x=>x.tipo==='Saida');
-  body+=`<div class="dsection-t">Entradas &mdash; o que entrou (${ent.length})</div>`+itemsTable(ent);
-  body+=`<div class="dsection-t">Saídas &mdash; o que saiu (${sai.length})</div>`+itemsTable(sai);
+  const cnt=n=>`<span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut2)">${n} ${n===1?'lançamento':'lançamentos'}</span>`;
+  body+=`<div class="dsection-t">Entradas ${cnt(ent.length)}</div>`+itemsTable(ent);
+  body+=`<div class="dsection-t">Saídas ${cnt(sai.length)}</div>`+itemsTable(sai);
  }else{
   body+=`<p style="color:var(--mut);font-size:12.8px">Os lançamentos individuais deste mês estão no fechamento consolidado do 1&ordm; semestre (demonstrativo). A <b>margem de contribuição</b> &mdash; o que sobra dos honorários só depois dos repasses, antes das despesas &mdash; foi de <b>${BRL(d.margem)}</b> (${d.margempct}% da receita).</p>`;
  }
