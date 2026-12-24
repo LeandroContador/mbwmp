@@ -70,6 +70,10 @@ header.top.dark-ink .brand .period{background:rgba(0,0,0,.12);border-color:rgba(
 .btrack{height:9px;background:var(--verde-cl);border-radius:6px;overflow:hidden}
 .bfill{height:100%;background:var(--verde2);border-radius:6px}
 .bsoc{font-size:11.5px;color:var(--mut2)}
+.rgrp-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 3px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+.rgrp-h:first-child{margin-top:0}
+.rgrp-n{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink);font-weight:700}
+.rgrp-m{font-size:11.5px;color:var(--mut2);font-variant-numeric:tabular-nums}
 .note{font-size:12.5px;color:var(--mut);background:var(--ouro-cl);border:1px solid var(--bd);border-left:3px solid var(--ouro);border-radius:0 9px 9px 0;padding:9px 13px;margin-top:14px}
 footer{margin-top:30px;color:var(--mut2);font-size:12px;text-align:center;border-top:1px solid var(--bd);padding-top:16px}
 .prelim{display:inline-block;background:var(--ouro-cl);color:var(--ouro);border:1px solid var(--ouro);font-size:10px;padding:1px 6px;border-radius:30px;font-weight:600;vertical-align:middle}
@@ -308,12 +312,19 @@ function renderDesp(){
 /* ---------- barras HTML ---------- */
 function renderRanking(){
  const mx=Math.max(...DATA.ranking.map(r=>r.val));
- el('ranking').innerHTML=DATA.ranking.map(r=>`
-  <div class="brow" data-cli="${encodeURIComponent(r.cliente)}">
-   <div class="bmeta"><span class="bname">${r.cliente}</span><span class="bval">${BRL0(r.val)}</span></div>
-   <div class="btrack"><div class="bfill" style="width:${Math.max(3,r.val/mx*100)}%"></div></div>
-   <div class="bsoc">${r.socio||'&nbsp;'}</div>
-  </div>`).join('');
+ const groups={};
+ DATA.ranking.forEach(r=>{const k=r.socio||'&mdash;';(groups[k]=groups[k]||[]).push(r);});
+ const ordered=Object.keys(groups).map(k=>({socio:k,itens:groups[k].slice().sort((a,b)=>b.val-a.val),sub:groups[k].reduce((a,r)=>a+r.val,0)}));
+ ordered.sort((a,b)=>b.sub-a.sub);
+ el('ranking').innerHTML=ordered.map(g=>{
+  const head=`<div class="rgrp-h"><span class="rgrp-n">${g.socio}</span><span class="rgrp-m">${g.itens.length} ${g.itens.length===1?'cliente':'clientes'} &middot; ${BRL0(g.sub)}</span></div>`;
+  const rows=g.itens.map(r=>`
+   <div class="brow" data-cli="${encodeURIComponent(r.cliente)}">
+    <div class="bmeta"><span class="bname">${r.cliente}</span><span class="bval">${BRL0(r.val)}</span></div>
+    <div class="btrack"><div class="bfill" style="width:${Math.max(3,r.val/mx*100)}%"></div></div>
+   </div>`).join('');
+  return head+rows;
+ }).join('');
  document.querySelectorAll('#ranking .brow').forEach(n=>n.addEventListener('click',()=>openCliente(decodeURIComponent(n.dataset.cli))));
 }
 function renderSocios(){
